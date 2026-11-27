@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TITUS | Security Lab</title>
     <meta name="description" content="Cybersecurity labs, CTF writeups, security research and projects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #080b0a;
+            --panel: #0f1412;
+            --panel-hover: #141b18;
+            --border: #1e2623;
+            --border-hover: #a3e635;
+            --green: #a3e635;
+            --green-dim: rgba(163, 230, 53, 0.12);
+            --text: #e5e7eb;
+            --muted: #8b949e;
+            --mono: 'JetBrains Mono', Consolas, monospace;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -18,17 +34,15 @@
         }
 
         body {
-            background: #0b0f0e;
-            color: #d1d5db;
-            font-family: Consolas, Monaco, monospace;
-            line-height: 1.7;
-        }
-
-        :root {
-            --green: #a3e635;
-            --muted: #8b949e;
-            --border: #252c2a;
-            --panel: #111715;
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(to right, rgba(30, 38, 35, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 38, 35, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.65;
+            overflow-x: hidden;
         }
 
         a {
@@ -37,16 +51,18 @@
         }
 
         .container {
-            width: min(1100px, 90%);
-            margin: auto;
+            width: min(1080px, 90%);
+            margin: 0 auto;
         }
 
+        /* Navigation */
         nav {
             border-bottom: 1px solid var(--border);
-            background: #0b0f0e;
+            background: rgba(8, 11, 10, 0.85);
+            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 50;
         }
 
         .nav-inner {
@@ -57,36 +73,96 @@
         }
 
         .logo {
-            color: var(--green);
-            font-weight: bold;
-            font-size: 20px;
+            font-family: var(--mono);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 19px;
             letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 9px;
+            height: 18px;
+            background: var(--green);
+            animation: blink 1.1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
         }
 
         .nav-links {
             display: flex;
-            gap: 25px;
+            align-items: center;
+            gap: 28px;
             list-style: none;
+            font-family: var(--mono);
+            font-size: 13px;
             color: var(--muted);
+        }
+
+        .nav-links a {
+            transition: color 0.2s;
         }
 
         .nav-links a:hover {
             color: var(--green);
         }
 
-        .hero {
-            padding: 110px 0 85px;
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--green);
+            background: var(--green-dim);
+            border: 1px solid rgba(163, 230, 53, 0.25);
+            padding: 4px 12px;
+            border-radius: 99px;
         }
 
-        .terminal-label {
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 110px 0 90px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-prompt {
+            font-family: var(--mono);
+            font-size: 14px;
             color: var(--green);
             margin-bottom: 20px;
+            display: inline-block;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 4px;
+        }
+
+        .terminal-prompt span {
+            color: var(--muted);
         }
 
         .hero h1 {
-            font-size: clamp(40px, 7vw, 76px);
-            line-height: 1.2;
-            color: #f3f4f6;
+            font-family: var(--mono);
+            font-size: clamp(36px, 6.5vw, 68px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            color: #ffffff;
         }
 
         .hero h1 span {
@@ -95,38 +171,72 @@
 
         .hero p {
             color: var(--muted);
-            max-width: 700px;
-            margin-top: 25px;
+            max-width: 640px;
+            margin-top: 24px;
             font-size: 17px;
         }
 
-        .buttons {
+        .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 30px;
+            gap: 14px;
+            margin-top: 34px;
         }
 
         .btn {
-            border: 1px solid var(--green);
-            padding: 11px 20px;
-            color: var(--green);
-            transition: 0.2s;
+            font-family: var(--mono);
+            font-size: 14px;
+            padding: 12px 22px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .btn:hover {
+        .btn-primary {
             background: var(--green);
-            color: #0b0f0e;
+            color: #080b0a;
+            font-weight: 700;
+            border: 1px solid var(--green);
         }
 
+        .btn-primary:hover {
+            background: #b5f04a;
+            box-shadow: 0 0 20px rgba(163, 230, 53, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* Sections */
         section {
-            padding: 60px 0;
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 36px;
         }
 
         .section-title {
-            color: #f3f4f6;
-            font-size: 27px;
-            margin-bottom: 10px;
+            font-family: var(--mono);
+            font-size: 26px;
+            color: #ffffff;
         }
 
         .section-title span {
@@ -135,220 +245,623 @@
 
         .section-desc {
             color: var(--muted);
-            margin-bottom: 30px;
+            font-size: 15px;
+            margin-top: 6px;
         }
 
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: var(--mono);
+            font-size: 12px;
+            background: var(--panel);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--green);
+            border-color: var(--green);
+            background: var(--green-dim);
+        }
+
+        /* Cards Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
 
         .card {
-            border: 1px solid var(--border);
             background: var(--panel);
-            padding: 25px;
-            transition: 0.25s;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .card.clickable {
+            cursor: pointer;
         }
 
         .card:hover {
-            border-color: var(--green);
-            transform: translateY(-4px);
+            background: var(--panel-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+
+        .card-type {
+            color: var(--green);
+        }
+
+        .difficulty {
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 3px;
         }
 
         .card h3 {
-            color: #f3f4f6;
-            margin-bottom: 12px;
+            font-family: var(--mono);
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 10px;
         }
 
         .card p {
             color: var(--muted);
             font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .tag {
-            display: inline-block;
+            font-family: var(--mono);
+            font-size: 11px;
             color: var(--green);
-            border: 1px solid #374a28;
-            padding: 3px 10px;
+            background: var(--green-dim);
+            padding: 3px 9px;
+            border-radius: 3px;
+        }
+
+        .card-footer-link {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-family: var(--mono);
             font-size: 12px;
-            margin: 15px 6px 0 0;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .about-box {
-            border: 1px solid var(--border);
-            padding: 30px;
+        .card:hover .card-footer-link {
+            color: var(--green);
+        }
+
+        /* About Layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+        }
+
+        .about-panel {
             background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 30px;
         }
 
-        .about-box p {
+        .about-panel h3 {
+            font-family: var(--mono);
+            font-size: 16px;
+            color: var(--green);
+            margin-bottom: 14px;
+        }
+
+        .about-panel p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .focus-list {
+            list-style: none;
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .focus-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .focus-list li:last-child {
+            border-bottom: none;
+        }
+
+        .focus-list li::before {
+            content: ">";
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--panel);
+            border: 1px solid var(--green);
+            border-radius: 6px;
+            width: min(700px, 100%);
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: var(--mono);
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .close-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: var(--mono);
+            padding: 4px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .close-btn:hover {
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        .modal-body {
+            font-size: 15px;
             color: var(--muted);
         }
 
-        .skills {
+        .modal-body pre {
+            background: #070908;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 4px;
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--green);
+            margin: 16px 0;
+            overflow-x: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .footer-inner {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
         }
 
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 30px 0;
-            text-align: center;
-            color: var(--muted);
-            font-size: 14px;
+        .footer-socials {
+            display: flex;
+            gap: 20px;
         }
 
-        footer span {
+        .footer-socials a:hover {
             color: var(--green);
         }
 
-        .terminal {
-            color: var(--green);
-        }
-
-        @media(max-width: 600px) {
-            .nav-links {
-                gap: 12px;
-                font-size: 12px;
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
             }
-
+            .status-badge {
+                display: none;
+            }
             .hero {
-                padding: 75px 0;
-            }
-
-            .nav-inner {
-                gap: 15px;
+                padding: 80px 0 65px;
             }
         }
     </style>
 </head>
-
 <body>
 
 <nav>
     <div class="container nav-inner">
-        <a href="#" class="logo">TITUS<span class="terminal">_</span></a>
+        <a href="#" class="logo">TITUS<span class="cursor"></span></a>
         <ul class="nav-links">
-            <li><a href="#writeups">Writeups</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#writeups">01. Writeups</a></li>
+            <li><a href="#projects">02. Projects</a></li>
+            <li><a href="#about">03. About</a></li>
         </ul>
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            LAB_ACTIVE
+        </div>
     </div>
 </nav>
 
 <header class="container hero">
-    <div class="terminal-label">~/security/lab $ whoami</div>
+    <div class="terminal-prompt"><span>titus@sec-lab:~$</span> ./init_portfolio.sh</div>
     <h1>Exploring the<br><span>Security Landscape.</span></h1>
     <p>
-        Cybersecurity undergraduate exploring penetration testing,
-        network security, reverse engineering and security tooling.
-        Learning through hands-on labs, experimentation and documentation.
+        Cybersecurity undergraduate focused on offensive security, defensive monitoring, 
+        network analysis, and custom security tooling. Documenting hands-on labs, 
+        exploitation paths, and research notes.
     </p>
-
-    <div class="buttons">
-        <a href="#writeups" class="btn">Explore Writeups →</a>
-        <a href="#projects" class="btn">View Projects →</a>
+    <div class="hero-actions">
+        <a href="#writeups" class="btn btn-primary">Explore Writeups →</a>
+        <a href="#projects" class="btn btn-secondary">View Tooling</a>
     </div>
 </header>
 
 <section id="writeups">
     <div class="container">
-        <h2 class="section-title"><span>01.</span> Writeups</h2>
-        <p class="section-desc">Labs, machines and technical walkthroughs.</p>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title"><span>01.</span> Technical Writeups</h2>
+                <p class="section-desc">Click any entry to inspect enumeration and exploitation notes.</p>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="htb">Hack The Box</button>
+                <button class="filter-btn" data-filter="thm">TryHackMe</button>
+                <button class="filter-btn" data-filter="ctf">CTF</button>
+            </div>
+        </div>
 
-        <div class="grid">
-
-            <div class="card">
-                <h3>Hack The Box</h3>
-                <p>Machine walkthroughs, enumeration, exploitation and privilege escalation notes from HTB labs.</p>
-                <span class="tag">HTB</span>
-                <span class="tag">Labs</span>
+        <div class="grid" id="writeup-grid">
+            <div class="card clickable" data-category="htb" onclick="openModal('htb-walkthrough')">
+                <div>
+                    <div class="card-top">
+                        <span class="card-type">[HACK THE BOX]</span>
+                        <span class="difficulty">Linux • Easy/Med</span>
+                    </div>
+                    <h3>Active Directory & Web Exploitation</h3>
+                    <p>Full attack chain covering service enumeration, web foothold discovery, lateral movement, and privilege escalation.</p>
+                </div>
+                <div>
+                    <div class="tags">
+                        <span class="tag">Nmap</span>
+                        <span class="tag">PrivEsc</span>
+                        <span class="tag">Enumeration</span>
+                    </div>
+                    <div class="card-footer-link">
+                        <span>Read Field Notes</span>
+                        <span>→</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="card">
-                <h3>TryHackMe</h3>
-                <p>Room walkthroughs, learning paths and practical cybersecurity exercises.</p>
-                <span class="tag">THM</span>
-                <span class="tag">Learning</span>
+            <div class="card clickable" data-category="thm" onclick="openModal('thm-walkthrough')">
+                <div>
+                    <div class="card-top">
+                        <span class="card-type">[TRYHACKME]</span>
+                        <span class="difficulty">Boot2Root</span>
+                    </div>
+                    <h3>Anonymous — FTP & SUID Escalation</h3>
+                    <p>Leveraging writable anonymous SMB/FTP shares for reverse shell access and exploiting misconfigured SUID binaries.</p>
+                </div>
+                <div>
+                    <div class="tags">
+                        <span class="tag">SMB/FTP</span>
+                        <span class="tag">SUID</span>
+                        <span class="tag">Reverse Shell</span>
+                    </div>
+                    <div class="card-footer-link">
+                        <span>Read Field Notes</span>
+                        <span>→</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="card">
-                <h3>CTF Challenges</h3>
-                <p>Technical writeups covering challenge-solving methodologies and lessons learned.</p>
-                <span class="tag">CTF</span>
-                <span class="tag">Research</span>
+            <div class="card clickable" data-category="ctf" onclick="openModal('ctf-walkthrough')">
+                <div>
+                    <div class="card-top">
+                        <span class="card-type">[CTF RESEARCH]</span>
+                        <span class="difficulty">Web / Binary</span>
+                    </div>
+                    <h3>Challenge Methodologies & Post-Mortems</h3>
+                    <p>Deep dives into binary analysis, authentication bypasses, and custom exploit scripts written during competitions.</p>
+                </div>
+                <div>
+                    <div class="tags">
+                        <span class="tag">Reverse Eng</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Web Sec</span>
+                    </div>
+                    <div class="card-footer-link">
+                        <span>Read Field Notes</span>
+                        <span>→</span>
+                    </div>
+                </div>
             </div>
-
         </div>
     </div>
 </section>
 
 <section id="projects">
     <div class="container">
-        <h2 class="section-title"><span>02.</span> Projects</h2>
-        <p class="section-desc">Tools and projects built while exploring security.</p>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title"><span>02.</span> Security Tooling & Projects</h2>
+                <p class="section-desc">Custom scripts, automation suites, and systems engineering builds.</p>
+            </div>
+        </div>
 
         <div class="grid">
-
             <div class="card">
-                <h3>Simple Port Scanner</h3>
-                <p>A basic Python port scanner built to explore networking and TCP connections.</p>
-                <span class="tag">Python</span>
-                <span class="tag">Networking</span>
+                <div>
+                    <div class="card-top">
+                        <span class="card-type">PYTHON • NETWORKING</span>
+                    </div>
+                    <h3>Multi-Threaded TCP Port Scanner</h3>
+                    <p>Lightweight socket-based reconnaissance tool featuring banner grabbing, timeout handling, and clean CLI reporting.</p>
+                </div>
+                <div>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Sockets</span>
+                        <span class="tag">Recon</span>
+                    </div>
+                    <div class="card-footer-link">
+                        <a href="#">View Source on GitHub</a>
+                        <span>↗</span>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <h3>Password Strength Checker</h3>
-                <p>A command-line tool that evaluates password strength using basic security checks.</p>
-                <span class="tag">Python</span>
-                <span class="tag">Security</span>
+                <div>
+                    <div class="card-top">
+                        <span class="card-type">BASH • BLUE TEAM</span>
+                    </div>
+                    <h3>Linux Host Audit & Log Analyzer</h3>
+                    <p>Automated Bash suite for RHEL/Ubuntu environments to monitor auth logs, verify backups, and audit user permissions.</p>
+                </div>
+                <div>
+                    <div class="tags">
+                        <span class="tag">Bash</span>
+                        <span class="tag">RHEL</span>
+                        <span class="tag">Hardening</span>
+                    </div>
+                    <div class="card-footer-link">
+                        <a href="#">View Source on GitHub</a>
+                        <span>↗</span>
+                    </div>
+                </div>
             </div>
 
             <div class="card">
-                <h3>Security Projects</h3>
-                <p>More tools, experiments and projects will be documented here.</p>
-                <span class="tag">Research</span>
-                <span class="tag">Development</span>
+                <div>
+                    <div class="card-top">
+                        <span class="card-type">PYTHON • CRYPTO</span>
+                    </div>
+                    <h3>Entropy & Credential Policy Auditor</h3>
+                    <p>CLI utility analyzing password entropy, common pattern mutations, and compliance against modern NIST guidelines.</p>
+                </div>
+                <div>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">AppSec</span>
+                        <span class="tag">CLI</span>
+                    </div>
+                    <div class="card-footer-link">
+                        <a href="#">View Source on GitHub</a>
+                        <span>↗</span>
+                    </div>
+                </div>
             </div>
-
         </div>
     </div>
 </section>
 
-<section id="about">
+<section id="about" style="border-bottom: none;">
     <div class="container">
-        <h2 class="section-title"><span>03.</span> About</h2>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title"><span>03.</span> Operator Profile</h2>
+            </div>
+        </div>
 
-        <div class="about-box">
-            <p>
-                I'm a cybersecurity undergraduate focused on developing
-                practical skills in penetration testing, network security,
-                Linux, Windows security and reverse engineering.
-                This site documents my learning journey, lab experiences,
-                projects and technical discoveries.
-            </p>
+        <div class="about-grid">
+            <div class="about-panel">
+                <h3>// Mission & Approach</h3>
+                <p>
+                    I am a Cybersecurity and Computer Science undergraduate building a dual foundation 
+                    in defensive operations (SOC monitoring, incident response, Linux hardening) and 
+                    offensive security testing.
+                </p>
+                <p>
+                    Every lab, machine, and tool documented here follows a structured methodology: 
+                    understand the underlying protocol or architecture, identify the flaw, and 
+                    document both the exploit path and remediation.
+                </p>
+                <div class="tags" style="margin-top: 20px;">
+                    <span class="tag">Linux / RHEL</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Bash</span>
+                    <span class="tag">Nmap</span>
+                    <span class="tag">Burp Suite</span>
+                    <span class="tag">Wireshark</span>
+                    <span class="tag">Active Directory</span>
+                    <span class="tag">Reverse Engineering</span>
+                </div>
+            </div>
 
-            <div class="skills">
-                <span class="tag">Linux</span>
-                <span class="tag">Python</span>
-                <span class="tag">Nmap</span>
-                <span class="tag">Burp Suite</span>
-                <span class="tag">Networking</span>
-                <span class="tag">Penetration Testing</span>
-                <span class="tag">CTFs</span>
-                <span class="tag">Reverse Engineering</span>
+            <div class="about-panel">
+                <h3>// Current Focus Areas</h3>
+                <ul class="focus-list">
+                    <li>Penetration Testing Methodologies</li>
+                    <li>Linux & Windows Privilege Escalation</li>
+                    <li>SOC Log Analysis & Threat Hunting</li>
+                    <li>Web Application Security (OWASP)</li>
+                    <li>Security Automation with Python & Bash</li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
 <footer>
-    <p> <span>TITUS</span> | Security Lab</p>
-    <p>Learning • Building • Breaking • Documenting</p>
+    <div class="container footer-inner">
+        <div>
+            <span style="color: var(--green); font-weight: bold;">TITUS</span> | Security Lab — Learning • Building • Breaking • Documenting
+        </div>
+        <div class="footer-socials">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Medium</a>
+            <a href="#">TryHackMe</a>
+        </div>
+    </div>
 </footer>
+
+<!-- Writeup Preview Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-title">Writeup Title</h3>
+            <button class="close-btn" onclick="closeModal()">[ESC / X]</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+    // Category Filter Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#writeup-grid .card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+
+            cards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Modal Content Data
+    const writeupData = {
+        'htb-walkthrough': {
+            title: 'HTB // Enumeration & Escalation Notes',
+            content: `
+                <p><strong>01. Reconnaissance:</strong> Full TCP port scan followed by targeted service enumeration.</p>
+                <pre>nmap -sC -sV -p- --min-rate 5000 -oN recon/full_scan.txt &lt;TARGET_IP&gt;</pre>
+                <p><strong>02. Foothold & Escalation:</strong> Identified misconfigured service permissions and abused local binary execution paths to obtain root privileges.</p>
+                <p><em>Replace this preview text with links to your full Medium articles or dedicated HTML writeup pages.</em></p>
+            `
+        },
+        'thm-walkthrough': {
+            title: 'THM // Anonymous Writeup Summary',
+            content: `
+                <p><strong>01. Initial Enumeration:</strong> Discovered anonymous FTP access containing writable script directories.</p>
+                <pre>find / -perm -4000 -type f 2&gt;/dev/null</pre>
+                <p><strong>02. Privilege Escalation:</strong> Injected a Bash reverse shell payload into the scheduled cleanup script, followed by escalating via <code>/usr/bin/env</code> SUID permissions.</p>
+            `
+        },
+        'ctf-walkthrough': {
+            title: 'CTF // Challenge Methodology',
+            content: `
+                <p><strong>Approach:</strong> Isolate input vectors, inspect client/server traffic in Burp Suite, and automate payload delivery using Python's <code>requests</code> or <code>pwntools</code> libraries.</p>
+                <pre>python3 exploit.py --target http://challenge.local --lhost 10.10.14.x</pre>
+            `
+        }
+    };
+
+    function openModal(id) {
+        const data = writeupData[id];
+        if (!data) return;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-body').innerHTML = data.content;
+        document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('modal-overlay').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+</script>
 
 </body>
 </html>
-
